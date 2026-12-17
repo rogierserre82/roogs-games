@@ -24,6 +24,7 @@ const { guard } = require('./lib/socket-limiter');
 const { createRoomStore } = require('./lib/room-store');
 const { createPgRoomStore } = require('./lib/pg-room-store');
 const { createScenarioRoom, SCENARIOS } = require('./dev/scenarios');
+const { attachHoeist, initHoeist } = require('./hoeist');
 
 // -----------------------------------------------------------------------------
 // HTTP and WebSocket setup
@@ -101,6 +102,8 @@ const server = http.createServer(app);
 const io = new Server(server, {
   maxHttpBufferSize: 16 * 1024,
 });
+// Hoeist? draait ernaast op een eigen socket-pad (/hoeist/socket.io).
+attachHoeist(server);
 
 // -----------------------------------------------------------------------------
 // Room state and timer registry
@@ -879,6 +882,7 @@ if (require.main === module) {
     if (usingPostgres) await stateStore.init();
     await restoreRooms();
     await persistRooms(); // Verify database writes before players are admitted.
+    await initHoeist(); // Hoeist-kamers herstellen + eigen tabel controleren.
     if (process.env.NODE_ENV === 'production' && !usingPostgres && !process.env.ROOG_STATE_FILE) {
       throw new Error('DATABASE_URL ontbreekt. Start geweigerd om tijdelijk opslaan als permanente opslag te voorkomen.');
     }
