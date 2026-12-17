@@ -42,4 +42,4 @@ function toggleMute(){muted=!muted;localStorage.setItem('roogs-muted',String(mut
 
 updateMuteButton();
 
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/boerenbridge/sw.js').catch(()=>{}));

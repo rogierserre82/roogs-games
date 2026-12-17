@@ -118,7 +118,7 @@ header #muteBtn {margin-left:auto;flex:none;background:#155f61;color:#fff;border
   content:''; position:absolute; z-index:-1; inset:0;
   background: radial-gradient(ellipse at 50% 52%,transparent 48%,rgba(0,13,18,.28) 100%);
   pointer-events:none;
-}#game .felt .table-watermark { position:absolute; left:38%; top:41%; width:24%; height:18%; background:url('/coachroog-logo-transparent.png') center / contain no-repeat; opacity:.13; pointer-events:none; filter:brightness(2); }#game .player {
+}#game .felt .table-watermark { position:absolute; left:38%; top:41%; width:24%; height:18%; background:url('/boerenbridge/coachroog-logo-transparent.png') center / contain no-repeat; opacity:.13; pointer-events:none; filter:brightness(2); }#game .player {
   position: relative; z-index: 3;
   background: linear-gradient(140deg,rgba(4,30,34,.93),rgba(12,53,56,.96));
   border: 1px solid #4b918a;
