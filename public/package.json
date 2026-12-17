@@ -1,0 +1,21 @@
+{
+  "name": "roogs-boerenbridge-online",
+  "version": "3.3.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node dev/start.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "compression": "^1.8.1",
+    "express-rate-limit": "^8.1.0",
+    "pg": "^8.13.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
