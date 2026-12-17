@@ -33,4 +33,3 @@ app.listen(PORT, async () => {
   console.log(`Roog's Games server draait op poort ${PORT}`);
   await initDB();
 });
-});
