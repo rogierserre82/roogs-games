@@ -1,0 +1,89 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#063f42"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Hoeist?"><link rel="manifest" href="/hoeist/manifest.json"><link rel="apple-touch-icon" href="/hoeist/icon-192.png"><title>Hoeist? — Roog’s Games</title><link rel="stylesheet" href="/hoeist/styles.css"></head><body><div id="roogIntro" class="roog-intro" role="status" aria-label="Roog’s Games presenteert Hoeist?">
+  <div class="roog-intro-card"><img src="roogs-games-logo.png" alt="Roog’s Games"><span>Presenteert</span></div>
+</div><header class="hoeist-header"><img id="hoeistBrandIcon" class="brand-mark" src="hoeist-app-icon.png" alt="Hoeist? app-icoon"><span class="hoeist-angled-title" aria-hidden="true">Hoeist?</span><div class="header-utilities" role="group" aria-label="Weergave en geluid"><button id="muteBtn" type="button" aria-label="Geluid dempen" aria-pressed="false" data-roog-click="toggleMute()" title="Geluid aan/uit">🔊</button><button id="largeTextTopBtn" type="button" aria-label="Seniorenstand inschakelen" aria-pressed="false" data-roog-click="toggleLargeText()" title="Grotere tekst (50+)">🔍</button></div></header><main><div id="connectionNotice" class="connection-notice hidden" role="status" aria-live="polite"></div><div id="error"></div><section id="gameSelect" class="panel hidden"><h2>Kies een spel</h2><div class="game-icon-grid"><button class="game-tile" data-roog-click="selectGame()" aria-label="Speel Boerenbridge" title="Boerenbridge"><img src="boerenbridge-icon.jpg" alt="Boerenbridge"></button><button class="game-tile" data-roog-click="selectHoeist()" aria-label="Hoeist? openen" title="Hoeist?"><img src="hoeist_icoon.png" alt="Hoeist?"></button></div><button class="game-rules-link" type="button" data-roog-click="openBoerenbridgeRules()" aria-haspopup="dialog"><span class="rules-icon-modern" aria-hidden="true"></span> Spelregels Boerenbridge</button><button class="game-rules-link" type="button" data-roog-click="openHoeistRules()" aria-haspopup="dialog"><span class="rules-icon-modern" aria-hidden="true"></span> Spelregels Hoeist?</button></section>
+<section id="home" class="panel hidden" aria-label="Spel starten">
+  
+  <h2 id="selectedGameTitle">Hoeist?</h2>
+  <button id="homeRulesBtn" class="hoeist-rules-entry" type="button" data-roog-click="openHoeistRules()" aria-haspopup="dialog"><span class="rules-icon-modern" aria-hidden="true"></span> Spelregels Hoeist? <span aria-hidden="true">›</span></button>
+  <div class="quick-solo-option">
+    <button id="quickSoloBtn" type="button" data-roog-click="quickSoloStart()">⚡ Direct spelen tegen 3 bots</button>
+    <p>Werkt zonder internet · speel tegen drie bots.</p>
+  </div>
+  <div class="quick-solo-separator">of speel samen met vrienden</div>
+  <form id="playerNameStep" class="player-name-step" data-roog-submit="confirmPlayerName()">
+    <p class="step-note">Vul eerst je naam in om verder te gaan.</p>
+    <label for="name">Jouw naam</label>
+    <input id="name" name="name" maxlength="24" autocomplete="nickname" placeholder="Hoe heet je?" required>
+    <button id="confirmNameButton" class="name-continue-btn" type="submit">Verder →</button>
+  </form>
+  <div id="playerChoiceStep" class="hidden">
+    <div class="player-name-confirmation"><span>Je speelt als <strong id="confirmedName"></strong></span><button type="button" class="name-edit-btn" data-roog-click="editPlayerName()">Wijzig naam</button></div>
+    <h3 class="step-note">Wat wil je doen?</h3>
+    <button class="choice join-choice" data-roog-click="showCreate()">Nieuw spel <span class="inline-hint">Alleen als je zelf een nieuwe groep wilt maken.</span></button>
+    <button class="choice join-choice" data-roog-click="showJoin()">♣ Deelnemen aan bestaand spel <span class="inline-hint">Heb je een kamercode ontvangen? Kies deze optie.</span></button>
+    <div id="joinFields" class="join-fields hidden"><h3>Deelnemen aan een spel</h3><label>Kamercode<input id="code" maxlength="6" placeholder="Bijv. A1B2C3" class="uppercase-input"></label><button data-roog-click="join()">Deelnemen met kamercode</button><button class="backlink" data-roog-click="hideChoices()">Annuleren</button></div>
+    <div id="createFields" class="join-fields hidden"><h3>Nieuwe kamer starten</h3><label id="boerenbridgeRoundsLabel">Speelduur<select id="roundCount"><option value="26">26 rondes (13 → 1 → 13)</option><option value="12">12 rondes (13 → 8 → 13)</option><option value="6">6 rondes (10 → 8 → 10)</option></select></label><p id="hoeistRoundsInfo" class="hoeist-fixed-rounds hidden">12 rondes · 10 → 5 → 5 → 10 kaarten</p><fieldset class="deck-options"><legend>Welke kaarten wil je gebruiken?</legend>
+      <label class="deck-option"><input type="radio" name="cardTheme" value="standard" checked><span class="deck-preview standard-preview" aria-hidden="true"><span>A<br>♥</span></span><span>Standaard</span></label>
+      <label class="deck-option"><input type="radio" name="cardTheme" value="vintage"><span class="deck-preview vintage-preview" aria-hidden="true"><span>K<br>♠</span></span><span>Ouderwets</span></label>
+      <label class="deck-option"><input type="radio" name="cardTheme" value="modern"><span class="deck-preview modern-preview" aria-hidden="true"><span>Q<br>♦</span></span><span>Modern</span></label>
+      <label class="deck-option"><input type="radio" name="cardTheme" value="hip"><span class="deck-preview hip-preview" aria-hidden="true"><span>A<br>♠</span></span><span>Hip</span></label>
+    </fieldset><p>Maak een nieuwe kamer en deel de code met je medespelers.</p><button data-roog-click="create()">Start spel</button><button class="backlink" data-roog-click="hideChoices()">Annuleren</button></div>
+  </div>
+  <div class="privacy-entry"><a class="privacy-home-btn" href="privacy/index.html" aria-label="Lees de privacyverklaring van Hoeist?"><span aria-hidden="true">🔒</span> Privacyverklaring <span aria-hidden="true">›</span></a></div>
+  <div class="home-publisher-brand" aria-label="Uitgegeven door Roog’s Games"><img src="roogs-games-logo.png" alt="Roog’s Games"></div>
+</section>
+<section id="lobby" class="panel hidden" aria-label="Hoeist? spelkamer">
+  <div class="lobby-room-bar">
+    <div class="lobby-room-id"><span id="lobbyGameName">Hoeist?</span><span>Kamer</span><strong id="roomCode"></strong></div>
+    <div class="lobby-invite-buttons">
+      <button type="button" class="lobby-icon-btn" data-roog-click="copyRoom()" aria-label="Kopieer uitnodigingslink" title="Kopieer link">🔗</button>
+      <button type="button" class="lobby-text-btn" data-roog-click="shareRoom()">Deel link</button>
+      <button id="skipPlayersBtn" type="button" class="lobby-quick-start" data-roog-click="skipPlayers()" title="Vul lege stoelen met bots en start direct">⚡ Skip spelers</button>
+    </div>
+  </div>
+  <div class="lobby-seat-heading"><h3>Kies een stoel</h3><span>4 spelers · samen aan tafel</span></div>
+  <div id="lobbyPlayers" class="lobby-seat-grid" aria-live="polite"></div>
+  <div class="lobby-settings-row" aria-label="Kamerinstellingen">
+    <span class="lobby-setting-chip">▤ <span id="roomRounds"></span></span>
+    <span class="lobby-setting-chip">♠ <span id="roomCardTheme"></span></span>
+    <span class="lobby-setting-chip">♟ <span id="lobbyBotCount">0 bots</span></span>
+  </div>
+  <div class="lobby-option-toggle-row"><button id="lobbyBotsToggle" class="lobby-option-toggle" type="button" data-roog-click="toggleLobbyOptions()" aria-expanded="false" aria-controls="lobbyOptions">⚙ Bots beheren <span aria-hidden="true">⌄</span></button></div>
+  <div id="lobbyOptions" class="lobby-bots-panel hidden">
+    <label for="botDifficulty">Moeilijkheid bot
+      <select id="botDifficulty"><option value="easy">Makkelijk</option><option value="normal" selected>Normaal</option><option value="hard">Moeilijk</option></select>
+    </label>
+    <button type="button" data-roog-click="addBot()">+ Bot toevoegen</button>
+    <p>Als organisator kun je bots toevoegen. Verwijderen doe je via de betreffende stoel.</p>
+  </div>
+  <div class="lobby-primary-actions">
+    <button id="readyButton" type="button" class="lobby-ready-btn" data-roog-click="toggleReady()">✓ Ik ben klaar</button>
+    <button id="start" type="button" class="lobby-start-btn" data-roog-click="emitStart()">▶ Start spel</button>
+    <button type="button" class="leave lobby-leave-btn" data-roog-click="leaveRoom()">↩ Verlaat</button>
+  </div>
+  <button id="lobbyRulesBtn" class="hoeist-lobby-rules" type="button" data-roog-click="openHoeistRules()" aria-haspopup="dialog"><span class="rules-icon-modern" aria-hidden="true"></span> Spelregels Hoeist? bekijken</button>
+  <p class="lobby-reconnect-note">Bij verbindingsverlies kun je op hetzelfde apparaat weer terugkomen.</p>
+</section><section id="game" class="hidden"><div class="game-toolbar"><span id="roundLabel"></span><span id="bidBalance" class="bid-balance" aria-live="polite"></span><span id="trumpInfo" class="toolbar-trump" aria-live="polite"></span><button id="gameMenuButton" type="button" data-roog-click="toggleGameMenu()" aria-controls="gameActionMenu" aria-expanded="false" aria-haspopup="true">☰ Acties</button></div><div id="info" class="panel"></div>
+<div id="lastTrickPanel" class="last-trick hidden"></div><div id="insultOverlay" class="insult-overlay hidden" aria-live="polite"></div><div id="celebration" class="celebration hidden" aria-live="polite"></div><div class="felt"><div class="table-watermark" aria-hidden="true"></div><div class="players" id="players"></div><div class="trick" id="trick"></div></div><div id="controls" class="panel actions"></div></section></main>
+<div id="gameMenuBackdrop" class="game-menu-backdrop hidden" data-roog-click="closeGameMenu()"></div>
+<nav id="gameActionMenu" class="game-action-menu hidden" aria-label="Spelacties">
+  <div class="game-menu-title">Spelacties <span class="menu-version">Hoeist? 1.6.1</span><span id="offlineSaveIndicator" class="offline-save-indicator hidden" role="status" aria-live="polite"></span><button type="button" data-roog-click="closeGameMenu()" aria-label="Sluit acties">×</button></div>
+  <div class="game-menu-primary" role="group" aria-label="Spelacties">
+    <button id="scoreHistoryBtn" type="button" data-roog-click="runGameMenuAction('score')" aria-label="Scoreverloop bekijken" title="Scoreverloop">📊 Scoreverloop</button>
+    <button id="lastTrickBtn" type="button" data-roog-click="runGameMenuAction('lastTrick')">↩ Vorige slag</button>
+    <button id="insultBtn" type="button" data-roog-click="runGameMenuAction('insult')">💬 Scheld (3)</button>
+    <button id="fireBtn" type="button" data-roog-click="runGameMenuAction('fire')">🔥 FIRE!</button>
+    <button id="laughBtn" type="button" data-roog-click="runGameMenuAction('laugh')">😂 Lach (3)</button>
+    <button id="rulesMenuBtn" type="button" data-roog-click="runGameMenuAction('rules')" aria-haspopup="dialog"><span class="rules-icon-modern" aria-hidden="true"></span> Spelregels</button>
+  </div>
+  <div class="game-menu-secondary" role="group" aria-label="Overige acties">
+    <button id="gameLeaveBtn" type="button" class="game-menu-leave" data-roog-click="runGameMenuAction('leave')">Verlaat spel</button>
+  </div>
+</nav>
+
+<div id="fireOverlay" class="fire-overlay hidden" aria-hidden="true"></div><div id="appDialog" class="modal-backdrop hidden" role="presentation" data-roog-click="closeDialogIfBackdrop()">
+  <section class="app-modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">
+    <div class="modal-heading"><h2 id="dialogTitle">Bevestigen</h2><button class="modal-close" type="button" data-roog-click="closeDialog()" aria-label="Sluiten">×</button></div>
+    <div id="dialogContent"></div><div id="dialogActions" class="modal-actions"></div>
+  </section>
+</div><script src="/hoeist/socket.io/socket.io.js"></script><script src="/hoeist/js/04-seat-recovery.js" defer></script><script src="/hoeist/js/05-offline-engine.js" defer></script><script src="/hoeist/js/06-offline-transport.js" defer></script><script src="/hoeist/js/00-core.js" defer></script><script src="/hoeist/js/08-ace-trump.js" defer></script><script src="/hoeist/js/09-intro.js" defer></script><script src="/hoeist/js/10-audio.js" defer></script><script src="/hoeist/js/20-dialogs.js" defer></script><script src="/hoeist/js/30-lobby.js" defer></script><script src="/hoeist/js/40-actions.js" defer></script><script src="/hoeist/js/50-animations.js" defer></script><script src="/hoeist/js/60-table.js" defer></script><script src="/hoeist/js/70-fire.js" defer></script><script src="/hoeist/js/80-hand-layout.js" defer></script><script src="/hoeist/js/90-csp-events.js" defer></script></body></html>

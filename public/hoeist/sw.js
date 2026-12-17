@@ -1,0 +1,9 @@
+// Roog's Games 2.3: consolidated CSS and modular frontend. Online multiplayer needs internet.
+const CACHE='hoeist-shell-1.6.1';
+const ASSETS=['/hoeist/','/hoeist/index.html','/hoeist/coachroog-logo-transparent.png','/hoeist/opening.wav','/hoeist/laughing1.wav','/hoeist/laughing2.wav','/hoeist/laughing3.wav','/hoeist/gun.wav','/hoeist/hoeist_icoon.jpeg','/hoeist/icon-192.png','/hoeist/icon-512.png','/hoeist/youlose.wav','/hoeist/winner.mp3','/hoeist/scifi.wav','/hoeist/styles.css','/hoeist/js/00-core.js','/hoeist/js/04-seat-recovery.js','/hoeist/js/05-offline-engine.js','/hoeist/js/06-offline-transport.js','/hoeist/js/08-ace-trump.js','/hoeist/js/09-intro.js','/hoeist/js/10-audio.js','/hoeist/js/20-dialogs.js','/hoeist/js/30-lobby.js','/hoeist/js/40-actions.js','/hoeist/js/50-animations.js','/hoeist/js/60-table.js','/hoeist/js/70-fire.js','/hoeist/js/80-hand-layout.js','/hoeist/js/90-csp-events.js'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('hoeist-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{
+ const request=event.request;if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin||request.url.includes('/socket.io/')||new URL(request.url).pathname.startsWith('/__dev'))return;
+ event.respondWith(fetch(request).then(response=>{if(response.ok){const clone=response.clone();event.waitUntil(caches.open(CACHE).then(cache=>cache.put(request,clone)))}return response}).catch(()=>caches.match(request).then(result=>result||caches.match('/hoeist/index.html'))));
+});
