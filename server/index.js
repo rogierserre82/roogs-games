@@ -29,10 +29,8 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'roogs-games' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Roog's Games server draait op poort ${PORT}`);
-});
 app.listen(PORT, async () => {
   console.log(`Roog's Games server draait op poort ${PORT}`);
   await initDB();
+});
 });
