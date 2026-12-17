@@ -1,3 +1,4 @@
+const { initDB } = require('../db');
 const express = require('express');
 const path = require('path');
 
@@ -30,4 +31,8 @@ app.get('/api/health', (req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Roog's Games server draait op poort ${PORT}`);
+});
+app.listen(PORT, async () => {
+  console.log(`Roog's Games server draait op poort ${PORT}`);
+  await initDB();
 });
