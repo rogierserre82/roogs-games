@@ -1,1 +1,83 @@
-<h1>Roog's Games</h1>
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roog's Games</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #1b2f45 0%, #0b131e 55%, #060a11 100%);
+      color: #edf5ff;
+      font-family: system-ui, "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      width: min(760px, 100%);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 6vw, 48px);
+      font-style: italic;
+      color: #ffd76c;
+    }
+    p {
+      margin: 0 0 28px;
+      color: #b5c8e8;
+    }
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    a.card {
+      display: block;
+      padding: 24px 18px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: #fff;
+      background: linear-gradient(180deg, #1a2c44, #101b2c);
+      border: 1px solid rgba(109, 216, 255, 0.28);
+      transition: transform .15s, border-color .15s;
+    }
+    a.card:hover, a.card:focus-visible {
+      transform: translateY(-3px);
+      border-color: #6dd8ff;
+    }
+    a.card strong {
+      display: block;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+    a.card span {
+      font-size: 13px;
+      color: #b5c8e8;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Roog's Games</h1>
+    <p>Kies een spel om te starten</p>
+    <div class="games">
+      <a class="card" href="/boerenbridge">
+        <strong>Boerenbridge</strong>
+        <span>Online kaartspel</span>
+      </a>
+      <a class="card" href="/hoeist">
+        <strong>Hoeist?</strong>
+        <span>Online kaartspel</span>
+      </a>
+      <a class="card" href="/starfall">
+        <strong>Starfall</strong>
+        <span>Sci-fi bordspel</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
