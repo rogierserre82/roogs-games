@@ -1969,7 +1969,8 @@ html.ambient-off109 :is(#map .terrain828-light,#map .ember829,#map .ambient-lamp
 </style>
 <style id="faseb124">
 /*124 fase B: twee gestapelde SVG-lagen, camera-transform op wrapper*/
-#map{position:relative;overflow:visible;clip-path:none;transform-origin:0 0}
+#map{position:relative;overflow:visible;clip-path:none;transform-origin:0 0;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+#mapStatic124{will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 #mapStatic124,#mapDynamic124{position:absolute;left:0;top:0;width:1500px;height:881px;display:block;overflow:hidden}
 #mapDynamic124{pointer-events:none}
 #mapDynamic124 .pawn{pointer-events:auto}

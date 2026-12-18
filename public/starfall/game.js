@@ -1732,7 +1732,7 @@ function safeView848(candidate,fallback=BOARD){
  const w=Math.min(BOARD[2],v[2]),h=Math.min(BOARD[3],v[3]);
  return [clamp(v[0],0,BOARD[2]-w),clamp(v[1],0,BOARD[3]-h),w,h];
 }
-let camera124=null;function applyCamera124(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const shell=$('board-shell'),bl=shell?shell.clientLeft:0,bt=shell?shell.clientTop:0;const sc=Math.min(W/view[2],H/view[3]);const ox=bl+(W-view[2]*sc)/2-view[0]*sc,oy=bt+(H-view[3]*sc)/2-view[1]*sc;svg.style.transform=`translate(${ox-bl}px,${oy-bt}px) scale(${sc})`;camera124={s:sc,ox,oy,W,H};}function commitView848(candidate){view=safeView848(candidate,view);applyCamera124();refresh983();if(folded894())window894();return view;}
+let camera124=null;function applyCamera124(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const shell=$('board-shell'),bl=shell?shell.clientLeft:0,bt=shell?shell.clientTop:0;const sc=Math.min(W/view[2],H/view[3]);const ox=bl+(W-view[2]*sc)/2-view[0]*sc,oy=bt+(H-view[3]*sc)/2-view[1]*sc;svg.style.transform=`translate3d(${ox-bl}px,${oy-bt}px,0) scale(${sc})`;camera124={s:sc,ox,oy,W,H};}function commitView848(candidate){view=safeView848(candidate,view);applyCamera124();refresh983();if(folded894())window894();return view;}
 let camGoal=null,shot92=null,return92=0;
 function stop92(){
  cancelAnimationFrame(anim);camGoal=null;
