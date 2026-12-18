@@ -1145,10 +1145,20 @@ function renderBoard(){
  // Commit the complete replacement in one operation; a failed build leaves the old scene intact.
  /*124 fase B: statisch naar laag A, dynamisch naar laag B, defs in beide*/
  svgStatic124.replaceChildren();svgDynamic124.replaceChildren();
+ /*128: terrain naar eigen HTML-laag, surround-uses (bounds -6000..7500) en vlakke
+   fallback-rect niet in statische SVG; heat-haze uses naar terrain verwijderen*/
+ draft.querySelectorAll('use[href="#terrain892"]').forEach(u=>{if(!u.closest('#surround92'))u.remove();});
  for(const child of [...draft.children]){
+  if(child.id==='terrain892'){
+   const img=document.getElementById('desertImg128'),href=child.getAttribute('href');
+   if(img&&href&&img.getAttribute('src')!==href)img.setAttribute('src',href);
+   continue;
+  }
+  if(child.id==='surround92')continue;
+  if(child.tagName==='rect'&&child.getAttribute('fill')==='#e5b477')continue;
   if(child.tagName==='defs'){svgStatic124.append(child);svgDynamic124.append(child.cloneNode(true));continue;}
   if(child.classList?.contains('board123')){for(const seg of [...child.children])(seg.dataset.layer123==='static'?svgStatic124:svgDynamic124).append(seg);continue;}
-  const statisch124=child.dataset?.layer123==='static'||child.id==='terrain892'||child.tagName==='rect'||child.tagName==='image';
+  const statisch124=child.dataset?.layer123==='static'||child.tagName==='rect'||child.tagName==='image';
   (statisch124?svgStatic124:svgDynamic124).append(child);
  }
  pawnNodes983.length=0;smokeNodes983.clear();previous983=null;refresh983();

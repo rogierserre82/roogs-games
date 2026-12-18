@@ -1971,6 +1971,11 @@ html.ambient-off109 :is(#map .terrain828-light,#map .ember829,#map .ambient-lamp
 /*124 fase B: twee gestapelde SVG-lagen, camera-transform op wrapper*/
 #map{position:relative;overflow:visible;clip-path:none;transform-origin:0 0;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
 #mapStatic124{will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+/*128 optie 3: woestijn als eigen HTML-laag onder de SVG's (S10 zwarte blokken)*/
+#desert128{position:absolute;left:0;top:0;width:1500px;height:881px;z-index:0;pointer-events:none;background:linear-gradient(180deg,#e8bc82 0%,#e5b477 45%,#c98d54 100%);transform:translate3d(0,0,0);backface-visibility:hidden;will-change:transform}
+#desertImg128{display:block;width:1500px;height:881px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#mapStatic124{z-index:1}
+#mapDynamic124{z-index:2}
 #mapStatic124,#mapDynamic124{position:absolute;left:0;top:0;width:1500px;height:881px;display:block;overflow:hidden}
 #mapDynamic124{pointer-events:none}
 #mapDynamic124 .pawn{pointer-events:auto}
@@ -3155,7 +3160,7 @@ dialog:is(#exitDialog,#replace88,#profileDialog,#boardHelp) button.secondary{bac
   </header>
   <svg id="mini894" role="img" viewBox="-12 0 1524 881" preserveAspectRatio="none"></svg><div id="board-wrap"><div id="recap993" hidden role="status"></div><aside id="liveTutorial" class="hidden" aria-label="Tutorial"><div class="tutorial-copy"><div id="liveTutorialTitle" class="tutorial-title"></div><div id="liveTutorialText" aria-live="polite"></div><div id="guideTip896" hidden></div></div><div class="tutorial-tools"><button id="tutorialSkip" type="button" class="ghost"></button><button id="tutorialDisable" type="button" class="ghost"></button></div></aside>
     <div id="board-shell"><div id="assetLoad825" role="status" aria-live="polite" hidden></div>
-      <div id="map" aria-label="speelbord"><svg id="mapStatic124" viewBox="0 0 1500 881" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hqShade106" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/></linearGradient></defs></svg><svg id="mapDynamic124" viewBox="0 0 1500 881" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
+      <div id="map" aria-label="speelbord"><div id="desert128" aria-hidden="true"><img id="desertImg128" alt="" draggable="false"></div><svg id="mapStatic124" viewBox="0 0 1500 881" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="hqShade106" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset=".45" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity=".28"/></linearGradient></defs></svg><svg id="mapDynamic124" viewBox="0 0 1500 881" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg></div>
       <div id="swapHint" hidden role="status"></div><div id="boardFx"></div><div id="opsToast" role="status"></div><div id="cardNotice" role="status" aria-live="polite"></div><div id="cinematic"><div class="cine-card"><div class="cine-kicker" id="cineKicker">ACTIE</div><div class="cine-title" id="cineTitle">Starfall</div><div class="cine-sub" id="cineSub"></div></div></div><div id="gameOverBanner" aria-hidden="true"><div class="gameover-wrap"><div class="gameover-text">GAME OVER</div><div class="gameover-sub winner763" id="gameOverSub"></div><div id="finishDuration730"></div><div id="finishActions763"><button type="button" id="finishRematch730" disabled>Rematch</button><button type="button" id="finishContinue711" disabled>Continue</button></div></div></div><div id="hud"></div>
     </div>
   </div>
